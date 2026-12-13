@@ -1,7 +1,7 @@
-import logo from '../../../assets/image/logo.svg';
-import search from '../../../assets/image/find.svg';
-import cart from '../../../assets/image/cart.svg';
-import phone from '../../../assets/image/phone.svg';
+import logo from '../../../assets/image/header_footer/logo.svg';
+import search from '../../../assets/image/header_footer/find.svg';
+import cart from '../../../assets/image/header_footer/cart.svg';
+import phone from '../../../assets/image/header_footer/phone.svg';
 import styles from './Header.module.scss';
 
 const links = [

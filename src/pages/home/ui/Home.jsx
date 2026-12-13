@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import styles from './Home.module.scss';
 import arrow from '../../../assets/image/arrow.svg';
 import arrowBlack from '../../../assets/image/arrow-black.svg';
-import slide1 from '../../../assets/image/1.png';
-import slide2 from '../../../assets/image/2.png';
-import slide3 from '../../../assets/image/3.png';
+import slide1 from '../../../assets/image/hero_slider/1.png';
+import slide2 from '../../../assets/image/hero_slider/2.png';
+import slide3 from '../../../assets/image/hero_slider/3.png';
 
 const slides = [
   {

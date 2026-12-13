@@ -1,5 +1,5 @@
 import styles from './Footer.module.scss';
-import logo from '../../../assets/image/logo.svg';
+import logo from '../../../assets/image/header_footer/logo.svg';
 import arrow from '../../../assets/image/arrow.svg';
 
 const links = [
