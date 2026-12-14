@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import styles from './HeroSlider.module.scss';
 import arrow from '../../../assets/image/arrow.svg';

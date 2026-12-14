@@ -345,8 +345,8 @@ export default function Directions() {
     <section className={styles.directions}>
       <div className={styles.container}>
         <div className={styles.heading}>
-          <span className={styles.eyebrow}>НАШИ ВОЗМОЖНОСТИ</span>
-          <h2>НАПРАВЛЕНИЯ ПОДГОТОВКИ</h2>
+          <span className={styles.eyebrow}></span>
+          <h2>ПОПУЛЯРНЫЕ КАТЕГОРИИ</h2>
           <p>
             Комплексные решения для обучения, развития и оценки
             профессиональных навыков.

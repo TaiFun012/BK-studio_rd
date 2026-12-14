@@ -42,7 +42,7 @@ export default function Consultation() {
       {/* Синий блок */}
       <div className={styles.bannerArea}>
         <div className={styles.bannerContainer}>
-          <a href="#consultation" className={styles.banner}>
+          <a className={styles.banner}>
             <h2>
               Заказать разработку по индивидуальному заказу
             </h2>

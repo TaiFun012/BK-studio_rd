@@ -139,3 +139,7 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+main {
+  padding-top: 88px;
+}
