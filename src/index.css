@@ -128,6 +128,23 @@ select {
   font: inherit;
 }
 
+.blueButton,
+.blackButton,
+.grayButton,
+.button {
+  min-width: var(--button-width);
+  height: var(--button-height);
+  padding: 0 20px;
+  border-radius: var(--button-radius);
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
 code,
 .counter {
   font-family: var(--mono);
