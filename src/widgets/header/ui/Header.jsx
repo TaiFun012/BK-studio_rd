@@ -1,4 +1,5 @@
-import logo from '../../../assets/image/header_footer/logo.svg';
+import logo from '../../../assets/image/header_footer/logo_1_header.svg';
+// import logo1 from '../../../assets/image/header_footer/logo_2_header.svg';
 import search from '../../../assets/image/header_footer/find.svg';
 import cart from '../../../assets/image/header_footer/cart.svg';
 import phone from '../../../assets/image/header_footer/phone.svg';

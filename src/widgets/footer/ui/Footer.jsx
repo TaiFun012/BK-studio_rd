@@ -1,5 +1,6 @@
+import logo from '../../../assets/image/header_footer/logo_1_footer.svg';
+// import logo1 from '../../../assets/image/header_footer/logo_2_footer.svg';
 import styles from './Footer.module.scss';
-import logo from '../../../assets/image/header_footer/logo.svg';
 import arrow from '../../../assets/image/arrow.svg';
 
 const links = [
@@ -53,17 +54,19 @@ function Footer() {
           <h3>Контакты</h3>
 
           <div className={styles.contactBlock}>
-            <span>Отдел продаж:</span>
+            <span>Отдел продаж: <span></span>
             <a className={styles.phone} href="tel:88001002369">
-              8 (800) 100-23-69
+              +7(800)100-23-69
             </a>
+            </span>
           </div>
 
           <div className={styles.contactBlock}>
-            <span>Служба поддержки:</span>
+            <span>Служба поддержки: <span></span>
             <a className={styles.phone} href="tel:88312746369">
-              8 (831) 274-63-69
+              +7(831)274-63-69
             </a>
+            </span>
           </div>
 
           <div className={styles.email}>
