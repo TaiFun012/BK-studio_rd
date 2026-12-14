@@ -142,10 +142,12 @@
   align-items: center;
   justify-content: center;
 
-  min-height: 43px;
+  min-width: var(--button-width);
+  height: var(--button-height);
+  min-height: var(--button-height);
   padding: 0 20px;
 
-  border-radius: 5px;
+  border-radius: var(--button-radius);
 
   color: #fff;
   font-size: 13px;
@@ -284,7 +286,9 @@
 
   .links a {
     width: 100%;
-    min-height: 45px;
+    min-width: 0;
+    height: var(--button-height);
+    min-height: var(--button-height);
     box-sizing: border-box;
   }
 }

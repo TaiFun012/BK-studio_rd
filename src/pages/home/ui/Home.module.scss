@@ -117,10 +117,14 @@
   align-items: center;
   justify-content: center;
   gap: 28px;
-  min-width: 190px;
-  min-height: 54px;
+  min-width: var(--button-width);
+  width: var(--button-width);
+  height: var(--button-height);
+  min-height: var(--button-height);
   margin-top: 28px;
-  padding: 16px 22px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--button-radius);
   color: #142b48;
   background: #ffc928;
   font-size: 15px;

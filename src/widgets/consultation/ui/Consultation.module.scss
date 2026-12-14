@@ -20,12 +20,15 @@
   align-items: center;
   justify-content: center;
   justify-self: start;
-  min-height: 55px;
+  width: var(--button-width);
+  min-width: var(--button-width);
+  height: var(--button-height);
+  min-height: var(--button-height);
   padding: 0 20px;
-  border-radius: 5px;
+  border-radius: var(--button-radius);
   color: #ffffff;
   background: rgb(12, 35, 90);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   text-decoration: none;
   transition: background 0.2s ease;
@@ -179,10 +182,11 @@
 
 /* Кнопка отправки */
 .submitButton {
-  flex: 0 0 160px;
-  height: 50px;
+  flex: 0 0 var(--button-width);
+  width: var(--button-width);
+  height: var(--button-height);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--button-radius);
   color: #ffffff;
   background: #103fae;
   font-size: 13px;
@@ -257,8 +261,9 @@
   }
 
   .submitButton {
-    flex-basis: 50px;
+    flex: 0 0 var(--button-height);
     width: 100%;
+    min-width: 0;
   }
 
   .agreement br {

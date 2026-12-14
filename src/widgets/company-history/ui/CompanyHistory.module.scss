@@ -67,12 +67,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 205px;
-  min-height: 60px;
+  width: var(--button-width);
+  min-width: var(--button-width);
+  height: var(--button-height);
+  min-height: var(--button-height);
   margin: 34px auto 0;
   padding: 12px 24px;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--button-radius);
   background: #092c9b;
   color: #ffffff;
   font-family: inherit;
@@ -122,8 +124,10 @@
 
   .toggle {
     width: 100%;
+    min-width: 0;
     max-width: 240px;
-    min-height: 54px;
+    height: var(--button-height);
+    min-height: var(--button-height);
   }
 }
 

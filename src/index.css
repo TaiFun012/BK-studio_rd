@@ -22,7 +22,7 @@
   --code-bg: #f4f3ec;
   --button-width: 200px;
   --button-height: 48px;
-  --button-radius: 50px;
+  --button-radius: 8px;
 
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
@@ -128,22 +128,6 @@ select {
   font: inherit;
 }
 
-.blueButton,
-.blackButton,
-.grayButton,
-.button {
-  min-width: var(--button-width);
-  height: var(--button-height);
-  padding: 0 20px;
-  border-radius: var(--button-radius);
-  box-sizing: border-box;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  cursor: pointer;
-}
 
 code,
 .counter {
