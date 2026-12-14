@@ -1,5 +1,6 @@
 import styles from './Directions.module.scss';
 import arrow from '../../../assets/image/arrow-basic.svg';
+import professionalitet from '../../../assets/image/icon_directions/professionalitet.svg';
 
 const directions = [
   {
@@ -126,7 +127,7 @@ const directions = [
     number: '21',
     title: 'ПРОФЕССИОНАЛИТЕТ',
     description: 'Практико-ориентированная подготовка востребованных специалистов.',
-    icon: 'professionalitet',
+    img: professionalitet,
   },
   {
     number: '22',
@@ -346,7 +347,15 @@ export default function Directions() {
           {directions.map((direction) => (
             <article className={styles.card} key={direction.number}>
               <div className={styles.icon}>
-                <DirectionIcon type={direction.icon} />
+                {direction.img ? (
+                  <img
+                    src={direction.img}
+                    alt=""
+                    className={styles.iconImage}
+                  />
+                ) : (
+                  <DirectionIcon type={direction.icon} />
+                )}
               </div>
 
               <h3>{direction.title}</h3>
