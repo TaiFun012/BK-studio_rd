@@ -20,6 +20,9 @@
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
+  --button-width: 200px;
+  --button-height: 48px;
+  --button-radius: 50px;
 
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
