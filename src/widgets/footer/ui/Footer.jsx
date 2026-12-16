@@ -1,5 +1,6 @@
-import logo from '../../../assets/image/header_footer/logo_1_footer.svg';
+// import logo from '../../../assets/image/header_footer/logo_1_footer.svg';
 // import logo1 from '../../../assets/image/header_footer/logo_2_footer.svg';
+import logo from '../../../assets/image/header_footer/gorizontalnaya_komponovka_bely.svg';
 import styles from './Footer.module.scss';
 import arrow from '../../../assets/image/arrow.svg';
 
