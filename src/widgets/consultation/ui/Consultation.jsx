@@ -1,123 +1,15 @@
-import { useState } from 'react';
-import styles from './Consultation.module.scss';
-import ArDown from '../../../assets/image/arrow-down.svg';
-
-const countries = [
-  { name: 'Россия', flag: 'ru', code: '+7' },
-  { name: 'Эстония', flag: 'ee', code: '+372' },
-  { name: 'Беларусь', flag: 'by', code: '+375' },
-  { name: 'Казахстан', flag: 'kz', code: '+7' },
-  { name: 'Украина', flag: 'ua', code: '+380' },
-  { name: 'Армения', flag: 'am', code: '+374' },
-  { name: 'Германия', flag: 'de', code: '+49' },
-  { name: 'США', flag: 'us', code: '+1' },
-  { name: 'Великобритания', flag: 'gb', code: '+44' },
-  { name: 'Франция', flag: 'fr', code: '+33' },
-  { name: 'Италия', flag: 'it', code: '+39' },
-  { name: 'Польша', flag: 'pl', code: '+48' },
-  { name: 'Китай', flag: 'cn', code: '+86' },
-  { name: 'Турция', flag: 'tr', code: '+90' },
-];
+import RequestForm from '../../../shared/ui/RequestForm';
+import s from './Consultation.module.scss';
 
 export default function Consultation() {
-  const [country, setCountry] = useState(countries[0]);
-  const [phone, setPhone] = useState('');
-  const [isCountryOpen, setIsCountryOpen] = useState(false);
-
-  const handlePhoneChange = (event) => {
-    const digits = event.target.value.replace(/\D/g, '').slice(0, 15);
-    setPhone(digits);
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-  };
-
   return (
-    <section className={styles.consultation}>
-      <div className={styles.container}>
-        <a href="#catalog" className={styles.catalogButton}>
-          КАТАЛОГ ОБОРУДОВАНИЯ
-        </a>
-
-        <h2 className={styles.title}>
-          Заказать консультацию
-          <br />
-          по оборудованию
-        </h2>
-
-        <form className={styles.form} onSubmit={handleSubmit}>
-          <div className={styles.formRow}>
-            <div className={styles.phoneInput}>
-              <div className={styles.countryPicker}>
-                <button
-                  type="button"
-                  className={styles.countryButton}
-                  onClick={() => setIsCountryOpen((prev) => !prev)}
-                  aria-label="Выбрать страну"
-                  aria-expanded={isCountryOpen}
-                >
-                  <span className={`fi fi-${country.flag}`} />
-                  <span className={styles.countryArrow}>
-                    <img src={ArDown} alt="" />
-                  </span>
-                </button>
-
-                {isCountryOpen && (
-                  <div className={styles.countryList}>
-                    {countries.map((item) => (
-                      <button
-                        type="button"
-                        className={styles.countryOption}
-                        key={item.name}
-                        onClick={() => {
-                          setCountry(item);
-                          setPhone('');
-                          setIsCountryOpen(false);
-                        }}
-                      >
-                        <span
-                          className={`fi fi-${item.flag} ${styles.optionFlag}`}
-                        />
-                        <span>{item.name}</span>
-                        <span className={styles.optionCode}>
-                          {item.code}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <span className={styles.countryCode}>
-                {country.code}
-              </span>
-
-              <input
-                type="tel"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                maxLength={15}
-                value={phone}
-                onChange={handlePhoneChange}
-                placeholder="(000) 000-00-00"
-                aria-label="Номер телефона"
-              />
-            </div>
-
-            <button type="submit" className={styles.submitButton}>
-              ОТПРАВИТЬ
-            </button>
-          </div>
-
-          <p className={styles.agreement}>
-            Нажимая на кнопку «Отправить заявку», Вы принимаете условия
-            <br />
-            <a href="#privacy">
-              «Пользовательского соглашения»
-            </a>
-          </p>
-        </form>
+    <section className={s.section} id="consultation">
+      <div className={'wrap ' + s.row}>
+        <div>
+          <h2>Поможем с выбором</h2>
+          <p>Подберём оборудование под вашу программу и бюджет.</p>
+        </div>
+        <RequestForm />
       </div>
     </section>
   );

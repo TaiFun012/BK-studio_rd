@@ -1,0 +1,35 @@
+.project, .short { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; min-width: 0 }
+.project { padding: clamp(24px,3vw,42px); background: var(--pale); border-radius: var(--radius-medium) }
+.project label { display: grid; gap: 6px; font-size: 13px; font-weight: 600 }
+.line { display: flex; gap: 10px }
+.phone, .country { display: flex; align-items: center }
+.phone,.project label input,.project textarea,.draft textarea { background: white; border: 1px solid var(--line); border-radius: var(--radius-small); padding: 14px 16px; width: 100%; color: var(--ink); font-size: 16px; font-weight: 450; min-width: 0 }
+.phone { padding: 0 14px; min-height: 54px }
+.phone:focus-within { outline: 2px solid #4986ff }
+.phone input { width: 100%; border: 0; outline: none; padding: 0 0 0 12px; min-width: 0 }
+.country { position: relative; gap: 6px; padding-right: 10px; border-right: 1px solid var(--line); font-weight: 550; font-size: 15px }
+.country select { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100% }
+.project textarea { resize: vertical }
+.project small,.short small { font-size: 12px; color: var(--muted); line-height: 1.65 }
+.short small { color: #e2ebff }
+.selection { display: flex; align-items: center; justify-content: space-between; gap: 5px; background: #e2ebff; color: var(--blue); border-radius: var(--radius-small); padding: 6px 8px 6px 16px; font-size: 14px; font-weight: 650; overflow-wrap: anywhere }
+.selection button { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50% }
+.selection button:hover { background: white }
+.draft { background: white; border: 1px solid var(--line); padding: 18px; border-radius: var(--radius-small); color: var(--ink); font-size: 14px }
+.draft p { color: var(--muted); margin: 4px 0 10px }
+.draft textarea { font-size: 14px; resize: vertical; margin-bottom: 6px }
+.draft :global(.link) { margin: 4px 18px 4px 0; font-size: 14px }
+@media(max-width: 1150px) and (min-width: 971px), (max-width: 580px) {
+  .line { flex-direction: column }
+  .phone { padding-inline: 10px }
+  .country { gap: 4px }
+  .project { padding: 20px 14px }
+}
+
+@each $flag in ru, by, kz, am, ee, ua, de, us, gb, fr, it, pl, cn, tr {
+  .#{$flag} {
+    width: 20px; height: 15px; flex-shrink: 0;
+    background: url('flag-icons/flags/4x3/#{$flag}.svg') center/contain no-repeat;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+}

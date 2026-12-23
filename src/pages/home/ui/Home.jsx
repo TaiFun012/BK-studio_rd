@@ -1,149 +1,87 @@
 import { useEffect, useState } from 'react';
-import styles from './Home.module.scss';
-import arrow from '../../../assets/image/arrow.svg';
-import arrowBlack from '../../../assets/image/arrow-black.svg';
-import slide1 from '../../../assets/image/hero_slider/1.png';
-import slide2 from '../../../assets/image/hero_slider/2.png';
-import slide3 from '../../../assets/image/hero_slider/3.png';
+import Icon from '../../../shared/ui/Icon';
+import workshop from '../../../assets/image/professionals_slider/hero-1.png';
+import railway from '../../../assets/image/hero_slider/1.png';
+import simulator from '../../../assets/image/hero_slider/3.png';
+import s from './Home.module.scss';
 
 const slides = [
   {
-    image: slide1,
-    firstLine: 'ЦЕНТРЫ',
-    secondLine: 'ТЕХНИЧЕСКОГО ОБУЧЕНИЯ',
-    description: (
-      <>
-        Разработаем и произведем интерактивные
-        <br />
-        тренажеры на статической или
-        <br />
-        динамической платформе.
-      </>
-    ),
+    image: workshop, alt: 'Студент отрабатывает слесарные навыки в мастерской',
+    title: 'Учебное оборудование',
+    text: 'Разрабатываем и производим тренажёры, стенды и макеты для колледжей, вузов и предприятий.',
   },
   {
-    image: slide2,
-    firstLine: 'УЧЕБНО-ТРЕНАЖЕРНЫЕ',
-    secondLine: 'КОМПЛЕКСЫ',
-    description: (
-      <>
-        Обучающие системы предназначены
-        <br />
-        для автоматизации процесса обучения
-        <br />
-        и контроля знаний технологического
-        <br />
-        персонала.
-      </>
-    ),
+    compact: true, image: railway, alt: 'Действующий макет железной дороги',
+    title: 'Центры технического обучения',
+    text: 'Оснащаем учебные кабинеты и полигоны. Подбираем оборудование, доставляем его и проводим инструктаж.',
   },
   {
-    image: slide3,
-    firstLine: 'ИНТЕРАКТИВНЫЕ',
-    secondLine: 'ТРЕНАЖЕРЫ',
-    description: (
-      <>
-        Разработаем и произведем
-        <br />
-        интерактивные тренажеры на
-        <br />
-        статической или динамической
-        <br />
-        платформе.
-      </>
-    ),
+    compact: true, image: simulator, alt: 'Бульдозер в симуляторе строительной площадки',
+    title: 'Интерактивные тренажёры',
+    text: 'Воспроизводим рабочие ситуации на статических и динамических платформах для безопасных тренировок.',
   },
 ];
 
 export default function Home() {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [play, setPlay] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveSlide((current) => (current + 1) % slides.length);
-    }, 6000);
+    if (!play) return;
+    const id = setTimeout(() => setIndex((index + 1) % slides.length), 5000);
+    return () => clearTimeout(id);
+  }, [play, index]);
 
-    return () => clearInterval(interval);
-  }, []);
-
-  const changeSlide = (direction) => {
-    setActiveSlide(
-      (current) => (current + direction + slides.length) % slides.length,
-    );
+  const choose = next => {
+    setIndex((next + slides.length) % slides.length);
   };
 
-  const slide = slides[activeSlide];
-
-  
-return (
-  <main className={styles.home}>
-    <section className={styles.hero}>
-      <img
-        key={activeSlide}
-        className={styles.heroImage}
-        src={slide.image}
-        alt="Учебное оборудование"
-      />
-
-      <div className={styles.heroOverlay}></div>
-
-      <div key={activeSlide} className={styles.heroLayout}>
-        <div className={styles.heroContent}>
-          <h1 className={styles.title}>
-            <span>{slide.firstLine}</span>
-            <span>{slide.secondLine}</span>
-          </h1>
-
-          <p className={styles.description}>{slide.description}</p>
-
-          <a className={styles.button} href="#catalog">
-            Подробнее
-            <span aria-hidden="true" className={styles.promoLink}>
-              <img src={arrowBlack} alt="" />
-            </span>
-          </a>
-        </div>
+  return (
+    <section aria-label="Учебные решения" aria-roledescription="Карусель" className={s.hero}>
+      <div className={s.photo}>
+        {slides.map(({ image, alt }, i) => (
+          <img key={image} src={image} alt={alt} aria-hidden={i !== index}
+            fetchPriority={i === 0 ? 'high' : 'low'} />
+        ))}
       </div>
-
-      <div className={styles.slideControls}>
-        <button
-          className={styles.arrow1}
-          type="button"
-          onClick={() => changeSlide(-1)}
-          aria-label="Предыдущий слайд"
-        >
-          <img src={arrow} alt="" />
-        </button>
-
-        <div className={styles.dots}>
-          {slides.map((item, index) => (
-            <button
-              key={item.firstLine}
-              type="button"
-              className={`${styles.dot} ${
-                activeSlide === index ? styles.activeDot : ''
-              }`}
-              onClick={() => setActiveSlide(index)}
-              aria-label={`Слайд ${index + 1}`}
-              aria-current={activeSlide === index ? 'true' : undefined}
-            />
-          ))}
+      <svg className={s.facets} viewBox="0 0 1440 570" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H830L690 315 865 570H0Z" fill="#003398" />
+        <path d="M555 0H830L690 315Z" fill="#0942ac"/>
+        <path d="M830 0H950L690 315Z" fill="#4178dd" fillOpacity=".52"/>
+        <path d="M690 315 980 570H865Z" fill="#1550c0" fillOpacity=".7"/>
+        <path d="M690 315 865 570H528Z" fill="#1145a9"/>
+        <path d="M690 315 528 570H210Z" fill="#063da3"/>
+      </svg>
+      <div className={'wrap ' + s.layout}>
+        <div className={s.content}>
+          <div className={'eyebrow ' + s.label}>Российский производитель</div>
+          <div className={s.stack} aria-live={play ? 'off' : 'polite'}>
+            {slides.map(({ title, text, compact }, i) => {
+              const Title = i === index ? 'h1' : 'div';
+              return (
+                <div key={title} className={s.copy} aria-hidden={i !== index}>
+                  <Title className={compact ? s.long : ''}>{title}</Title>
+                  <p>{text}</p>
+                </div>
+              );
+            })}
+          </div>
+          <a className="btn yellow" href="#catalog">Каталог оборудования <Icon name="arrow-right" size={21}/></a>
         </div>
-
-        <button
-          className={styles.arrow2}
-          type="button"
-          onClick={() => changeSlide(1)}
-          aria-label="Следующий слайд"
-        >
-          <img src={arrow} alt="" />
-        </button>
-      </div>
-
-      <div className={styles.slideNumber}>
-        {activeSlide + 1} <span>- {slides.length}</span>
+        <div className={s.controls}>
+          <button onClick={() => choose(index - 1)} aria-label="Предыдущий слайд"><Icon name="arrow-left"/></button>
+          <button onClick={() => choose(index + 1)} aria-label="Следующий слайд"><Icon name="arrow-right"/></button>
+          <span className={s.count}>0{index + 1}</span>
+          <div className={s.steps}>
+            {slides.map(({ title }, i) => <button key={title} aria-label={title} aria-current={index === i} onClick={() => choose(i)}/>)}
+          </div>
+          <span className={s.total}>0{slides.length}</span>
+          <button className={s.pause} onClick={() => setPlay(!play)} aria-label={play ? 'Остановить показ' : 'Запустить показ'}>
+            <Icon name={play ? 'pause' : 'play'} size={15} fill="currentColor" />
+          </button>
+        </div>
       </div>
     </section>
-  </main>
-);
+  );
 }

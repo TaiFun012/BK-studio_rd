@@ -1,50 +1,21 @@
-import styles from './Stats.module.scss';
+import s from './Stats.module.scss';
 
-const statistics = [
-  {
-    caption: 'На рынке с',
-    number: '2000',
-    description: 'года',
-  },
-  {
-    caption: '',
-    number: '63',
-    description: 'учебных кабинета',
-  },
-  {
-    caption: 'Более',
-    number: '2000',
-    description: 'реализованных проектов',
-  },
-  {
-    caption: 'Свыше',
-    number: '4000',
-    description: 'единиц оборудования',
-  },
+const facts = [
+  ['2000', 'год основания компании'],
+  ['63', 'учебных кабинета'],
+  ['2 000', 'реализованных проектов', true],
+  ['4 000', 'единиц оборудования', true],
 ];
 
 export default function Stats() {
   return (
-    <section className={styles.stats}>
-      <div className={styles.container}>
-        {statistics.map((item, index) => (
-          <div className={styles.card} key={index}>
-            {item.caption && (
-              <span className={styles.caption}>
-                {item.caption}
-              </span>
-            )}
-
-            <span className={styles.number}>
-              {item.number}
-            </span>
-
-            <span className={styles.description}>
-              {item.description}
-            </span>
-          </div>
-        ))}
-      </div>
+    <section aria-label="БК-студия в цифрах" className={'wrap ' + s.stats}>
+      {facts.map(([value, text, more]) => (
+        <div key={text}>
+          <strong>{value}{more && <span>+</span>}</strong>
+          <p>{text}</p>
+        </div>
+      ))}
     </section>
   );
 }
