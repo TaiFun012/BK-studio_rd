@@ -115,7 +115,7 @@
   box-shadow: 0 24px 80px #001c5a35;
   &::backdrop { background: #071d4680; backdrop-filter: blur(6px) }
   &[data-browsing="true"] {
-    width: min(94vw, 950px);
+    width: min(94vw, 1040px);
     .toolbar { position: sticky; top: 0; z-index: 1; background: white }
   }
 }
@@ -123,7 +123,7 @@
   padding: 0 var(--pad) var(--pad);
   overflow-wrap: anywhere;
   h3 { font-size: clamp(23px, 2.2vw, 32px); outline: none }
-  p { color: var(--muted); line-height: 1.6; margin: 15px 0 24px }
+  > p { color: var(--muted); line-height: 1.6; margin: 15px 0 24px }
   .icon { width: 80px; margin-top: -40px }
 }
 .toolbar {
@@ -180,11 +180,11 @@
   border-radius: var(--radius-medium);
   border: 1px solid var(--line);
   padding: 14px 16px;
-  gap: 12px;
+  gap: 7px;
   scroll-margin-block: 74px 12px;
   img {
     width: 100%;
-    height: clamp(104px, 17dvh, 156px);
+    height: clamp(96px, 14dvh, 136px);
     object-fit: contain;
     border-radius: 10px;
   }
@@ -194,14 +194,9 @@
     transform: translateY(-2px);
     svg { transform: translateX(4px) }
   }
-}
-.productInfo {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 6px;
-  strong { font: 900 17px/1.26 var(--heading) }
-  small { font-size: 12px; color: var(--muted) }
+  strong { display: block; font: 900 17px/1.26 var(--heading) }
+  small { display: block; margin-bottom: 4px; font-size: 12px; color: var(--muted) }
+  p { margin: 0 0 4px; font-size: 14px; line-height: 1.45; color: var(--muted) }
   span {
     display: flex;
     align-items: center;
@@ -213,19 +208,22 @@
   }
   svg { transition: transform .2s }
 }
+.productHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 @media (max-width: 800px) {
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
 }
 @media (max-width: 560px) {
   .products { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px }
   .product {
-    flex-direction: row;
-    align-items: center;
-    padding: 12px;
-    gap: 12px;
-    img { width: 32%; height: 84px }
+    padding: 14px;
+    img { width: 30%; height: 74px; flex-shrink: 0 }
+    strong { font-size: 16px }
   }
-  .productInfo strong { font-size: 16px }
+  .productHeading { flex-direction: row; align-items: center }
   .toolbar { padding-top: 10px }
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { productDescriptions } from '../../../shared/productDescriptions';
 import { products } from '../../../shared/products';
 import Icon from '../../../shared/ui/Icon';
 import CategoryIcon from './CategoryIcon';
@@ -49,13 +50,16 @@ export default function CategoryDialog({ category, onClose, onSelect }) {
             {items.map(product => (
               <li key={product.id}>
                 <a className={s.product} href="#individual" onClick={() => request(product)}>
-                  <img src={import.meta.env.BASE_URL + 'products/' + product.id + '.webp'}
-                    alt="" width="290" height="190" decoding="async" />
-                  <div className={s.productInfo}>
-                    {product.related && <small>Из смежной категории</small>}
-                    <strong>{product.title}</strong>
-                    <span>В заявку <Icon name="arrow-right" size={17} /></span>
+                  <div className={s.productHeading}>
+                    <img src={import.meta.env.BASE_URL + 'products/' + product.id + '.webp'}
+                      alt="" width="290" height="190" decoding="async" />
+                    <div>
+                      {product.related && <small>Из смежной категории</small>}
+                      <strong>{product.title}</strong>
+                    </div>
                   </div>
+                  <p>{productDescriptions[product.id]}</p>
+                  <span>В заявку <Icon name="arrow-right" size={17} /></span>
                 </a>
               </li>
             ))}
