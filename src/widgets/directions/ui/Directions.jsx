@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { catalog } from '../../../shared/catalog';
 import Icon from '../../../shared/ui/Icon';
+import CategoryDialog from './CategoryDialog';
 import CategoryIcon from './CategoryIcon';
 import s from './Directions.module.scss';
 
@@ -17,7 +18,6 @@ export default function Directions({ onSelect }) {
   const [selected, setSelected] = useState(null);
   const [expanded, setExpanded] = useState(false);
   const firstExtra = useRef(null);
-  const dialog = useRef(null);
 
   function toggleCategories(event) {
     const button = event.currentTarget;
@@ -28,10 +28,6 @@ export default function Directions({ onSelect }) {
       target?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
   }
-
-  useEffect(() => {
-    if (selected) dialog.current.showModal();
-  }, [selected]);
 
   return (
     <section className={s.section} id="catalog" aria-labelledby="catalog-heading">
@@ -64,26 +60,9 @@ export default function Directions({ onSelect }) {
           </button>
         )}
       </div>
-      <dialog ref={dialog} aria-labelledby="category-title" aria-describedby="category-description"
-        className={s.dialog} onClose={() => setSelected(null)}
-        onClick={e => { if (e.target === e.currentTarget) dialog.current.close(); }}>
-        <div className={s.details}>
-          <button type="button" className={s.close} aria-label="Закрыть" onClick={() => dialog.current.close()}>
-            <Icon name="x" />
-          </button>
-          {selected && <>
-            <span className={s.icon}><CategoryIcon type={selected.icon} /></span>
-            <h3 id="category-title">{selected.title}</h3>
-            <p id="category-description">{selected.description}</p>
-            <a className="btn" href="#individual" onClick={() => {
-              onSelect(selected.title);
-              dialog.current.close();
-            }}>
-              Подобрать оборудование <Icon name="arrow-right" size={19} />
-            </a>
-          </>}
-        </div>
-      </dialog>
+      {selected && (
+        <CategoryDialog category={selected} onClose={() => setSelected(null)} onSelect={onSelect} />
+      )}
     </section>
   );
 }
